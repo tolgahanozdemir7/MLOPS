@@ -1,0 +1,81 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "llm-log-analyzer"
+version = "1.0.0"
+description = "LLM-Powered Intelligent Log Analyzer & Alerting System"
+requires-python = ">=3.10"
+readme = "README.md"
+license = { text = "MIT" }
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+
+# =============================================================
+# Ruff — Linter & Formatter (flake8 + black + isort birlikte)
+# =============================================================
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "F",   # pyflakes
+    "I",   # isort
+    "N",   # pep8-naming
+    "UP",  # pyupgrade
+    "B",   # flake8-bugbear
+    "S",   # flake8-bandit (güvenlik)
+    "ANN", # type annotation kontrolü
+]
+ignore = [
+    "ANN101",  # self type annotation (gereksiz)
+    "ANN102",  # cls type annotation (gereksiz)
+    "S101",    # assert kullanımı (testlerde gerekli)
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "ANN"]  # Testlerde assert ve annotation zorunlu değil
+
+# =============================================================
+# MyPy — Statik Tip Kontrolü
+# =============================================================
+[tool.mypy]
+python_version = "3.10"
+strict = true
+ignore_missing_imports = true
+warn_return_any = true
+warn_unused_ignores = true
+
+# =============================================================
+# Pytest — Test Çalıştırıcı
+# =============================================================
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+log_cli = true
+log_cli_level = "INFO"
+addopts = [
+    "--strict-markers",
+    "-v",
+]
+markers = [
+    "unit: Unit testler (hızlı, bağımlılık yok)",
+    "integration: Integration testler (Docker gerektirir)",
+    "e2e: End-to-end testler (tam ortam gerektirir)",
+]
+
+# =============================================================
+# Coverage
+# =============================================================
+[tool.coverage.run]
+source = ["src"]
+omit = ["tests/*", "scripts/*"]
+
+[tool.coverage.report]
+fail_under = 80
+show_missing = true

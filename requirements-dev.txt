@@ -1,0 +1,25 @@
+# =============================================================
+# Geliştirme Ortamı Bağımlılıkları
+# Production'da kullanılmaz.
+# =============================================================
+-r requirements.txt
+
+# Test
+pytest==8.2.2
+pytest-asyncio==0.23.7
+pytest-cov==5.0.0
+pytest-mock==3.14.0
+factory-boy==3.3.0          # Test fixture factory
+
+# Linting & Formatting
+ruff==0.4.9
+mypy==1.10.0
+pre-commit==3.7.1
+
+# Type Stubs
+types-requests==2.32.0.20240523
+pandas-stubs==2.2.2.240514
+
+# Development
+ipython==8.25.0
+rich==13.7.1                 # Güzel terminal çıktısı
